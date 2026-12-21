@@ -108,6 +108,12 @@ header .btn-wa{min-height:42px;padding:0 18px;font-size:15px}
  .hero .cta .btn{flex:1 1 220px}
 }
 
+.ground{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;margin-top:20px;background:var(--sky);border:1px solid var(--line);border-radius:18px;padding:28px 30px}
+.ground .ic{width:56px;height:56px;border-radius:14px;background:var(--card);display:grid;place-items:center;align-self:start}.ground .ic svg{width:30px;height:30px;stroke:var(--acc)}
+.ground h3{margin-bottom:.3em}.ground p{margin:0 0 14px;color:var(--soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.chips li{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:500}
+@media (max-width:760px){.ground{grid-template-columns:1fr;padding:24px}.ground .btn{justify-self:start}}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin-top:40px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 1px 2px #0b2a550d}
 .card .ic{width:52px;height:52px;border-radius:14px;background:var(--sky);display:grid;place-items:center;margin-bottom:18px}
@@ -462,6 +468,21 @@ footer nav a:hover{background:none;color:#fff}
     <p>באופנועים או באופניים, לרוכבים יחידים ולקבוצות: אני מתכנן את המסלול, העצירות והלינה, ורוכב בראש הקבוצה.</p>
    </div>
   </div>
+  <div class="ground">
+   <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 10h.01M15 10h.01"/></svg></div>
+   <div class="g-body">
+    <h3>שירותי קרקע: כל הצד הלוגיסטי עליי</h3>
+    <p>אני מזמין ומתאם את מה שהטיול צריך בשטח, בארץ ובחו״ל, כדי שלא תצטרכו לרדוף אחרי ספקים בעצמכם.</p>
+    <ul class="chips">
+     <li>בתי מלון ולינה</li>
+     <li>השכרת רכבים</li>
+     <li>השכרת אופנועים</li>
+     <li>שייט</li>
+     <li>תחבורה ואתרי תיירות</li>
+    </ul>
+   </div>
+   <a class="btn btn-blue" data-wa data-service="שירותי קרקע ולוגיסטיקה" href="#contact">לתיאום שירותי קרקע</a>
+  </div>
  </div>
 </section>
 
@@ -477,7 +498,7 @@ footer nav a:hover{background:none;color:#fff}
      <li>עצירות מתוכננות לתצפיות, לאוכל ולמנוחה</li>
      <li>מקום לינה לכל לילה</li>
      <li>התאמה למי שיוצא לדרך: משפחה, זוג, קבוצה או רוכבים</li>
-     <li>עבודה מול בתי מלון, חברות תחבורה ואתרי תיירות</li>
+     <li>הזמנת שירותי קרקע: בתי מלון, השכרת רכב או אופנוע, שייט</li>
      <li>ליווי אישי משלב התכנון ועד סוף הטיול</li>
     </ul>
     <a class="btn btn-wa" data-wa data-service="תכנון טיול אישי" href="#contact">לתכנון הטיול שלכם</a>
@@ -563,6 +584,7 @@ footer nav a:hover{background:none;color:#fff}
      <option>טיול מודרך</option>
      <option>טיול אופנועים</option>
      <option>טיול אופניים</option>
+     <option>שירותי קרקע ולוגיסטיקה</option>
      <option>עוד לא בטוח</option>
     </select>
    </div>

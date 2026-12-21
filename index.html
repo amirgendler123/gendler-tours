@@ -33,7 +33,7 @@
 --wa:#1faa59}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:68px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Heebo,Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{line-height:1.12;margin:0 0 .45em;font-weight:800;color:var(--ink)}
@@ -42,7 +42,7 @@ h3{font-size:20px;font-weight:700}
 p{margin:0 0 1em}
 a{color:inherit}
 .wrap{max-width:1160px;margin:0 auto;padding:0 20px}
-section{padding:80px 0}
+section{padding:64px 0}
 .lead{font-size:19px;color:var(--soft);max-width:60ch}
 .kicker{color:var(--acc);font-weight:700;font-size:15px;margin-bottom:8px;display:block}
 
@@ -245,12 +245,16 @@ footer nav a:hover{background:none;color:#fff}
 .itin i{font-style:normal;font-weight:800;color:var(--acc);flex:none;width:52px}
 .itin b{display:block}.itin li span{color:var(--soft);font-size:15px}
 .ex-title{margin-top:48px}
-.ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:16px}
+.ex{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
 .ex div{background:var(--sky);border-radius:14px;padding:18px 20px}
 .ex b{display:block;font-size:17px;margin-bottom:4px}.ex span{color:var(--soft);font-size:15px}
-@media (max-width:800px){.plan-grid{grid-template-columns:1fr;gap:28px}}
+@media (max-width:800px){.plan-grid{grid-template-columns:1fr;gap:28px}.ex{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.ex{grid-template-columns:1fr}}
 .skip{position:absolute;top:-60px;inset-inline-start:12px;z-index:50;background:var(--blue);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700}
 .skip:focus{top:12px}
+
+.c-h>.wrap>h2,.c-h>.wrap>.lead,.c-h .ex-title{text-align:center;margin-inline:auto}
+.faq .list{margin-inline:auto}
 .float{position:fixed;bottom:16px;inset-inline:16px;z-index:30;display:none;box-shadow:0 8px 24px #0b2a5550}
 @media (max-width:1020px){.float{display:flex}}
 </style>
@@ -322,7 +326,7 @@ footer nav a:hover{background:none;color:#fff}
  </div>
 </section>
 
-<section id="services">
+<section class="c-h" id="services">
  <div class="wrap">
   <h2>שירותים</h2>
   <p class="lead">אתם בוחרים כמה אני מעורב: שאבנה לכם תוכנית ותצאו לבד, שאוביל אתכם בשטח, או שארכב בראש הקבוצה.</p>
@@ -349,7 +353,7 @@ footer nav a:hover{background:none;color:#fff}
  </div>
 </section>
 
-<section class="plan" id="plan">
+<section class="plan c-h" id="plan">
  <div class="wrap">
   <h2>תכנון טיול אישי: יוצאים לבד, עם תוכנית מלאה ביד</h2>
   <p class="lead">אני בונה את כל הטיול מראש, לפי הצרכים, התקציב ויעדי הטיול, ואתם מטיילים בקצב שלכם.</p>
@@ -412,7 +416,7 @@ footer nav a:hover{background:none;color:#fff}
  </div>
 </section>
 
-<section class="compare" id="compare">
+<section class="compare c-h" id="compare">
  <div class="wrap">
   <h2>מה מקבלים בכל אפשרות</h2>
   <p class="lead">שתי הדרכים מתחילות באותה שיחה ובאותו תכנון. ההבדל הוא אם אני יוצא איתכם לשטח.</p>
@@ -462,7 +466,7 @@ footer nav a:hover{background:none;color:#fff}
  </div>
 </section>
 
-<section id="routes">
+<section class="c-h" id="routes">
  <div class="wrap">
   <h2>דוגמאות מסלולים</h2>
   <p class="lead">כל מסלול נבנה מחדש לפי הקבוצה, העונה והקצב. אלה כמה כיוונים לדוגמה.</p>
@@ -470,7 +474,7 @@ footer nav a:hover{background:none;color:#fff}
  </div>
 </section>
 
-<section class="steps" id="how">
+<section class="steps c-h" id="how">
  <div class="wrap">
   <h2>איך זה עובד</h2>
   <p class="lead">מההודעה הראשונה ועד היציאה לדרך.</p>
@@ -484,7 +488,7 @@ footer nav a:hover{background:none;color:#fff}
 </section>
 
 
-<section class="faq" id="faq">
+<section class="faq c-h" id="faq">
  <div class="wrap">
   <h2>שאלות שחוזרות</h2>
   <div class="list">

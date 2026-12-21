@@ -140,7 +140,10 @@ header .btn-wa{min-height:42px;padding:0 18px;font-size:15px}
 .facts{list-style:none;padding:0;margin:24px 0 14px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 @media (max-width:1000px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .cert{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:15px;margin-bottom:22px}
-.cert svg{width:26px;height:26px;flex:none;color:var(--acc)}
+.cert{align-items:center}
+.cert-img{flex:none;width:120px;border-radius:8px;overflow:hidden;border:1px solid var(--line);display:block}
+.cert-img img{width:100%;height:auto;display:block}
+.cert b{display:block;font-size:16px}
 .facts li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .facts b{display:block;font-size:20px;line-height:1.2;color:var(--acc)}
 .facts span{font-size:14px;color:var(--soft)}
@@ -402,7 +405,7 @@ footer nav a:hover{background:none;color:#fff}
     <li><b>אופנועים ואופניים</b><span>ההתמחות שלי</span></li>
     <li><b>300 שעות</b><span>לימודי סוכני נסיעות ויועצי תיירות</span></li>
    </ul>
-   <p class="cert"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg><span>בוגר לימודי סוכני נסיעות ויועצי תיירות (300 שעות לימוד), האוניברסיטה הפתוחה ודיפלומה, 2020. התעודה חתומה גם בידי משרד התיירות.</span></p>
+   <div class="cert"><a href="certificate.jpg" target="_blank" rel="noopener" class="cert-img"><img src="certificate.jpg" alt="תעודת סיום לימודי סוכני נסיעות ויועצי תיירות של גיל גנדלר" width="1100" height="811" loading="lazy"></a><span><b>בוגר לימודי סוכני נסיעות ויועצי תיירות</b>300 שעות לימוד, האוניברסיטה הפתוחה ודיפלומה, 2020. התעודה חתומה גם בידי משרד התיירות.</span></div>
    <ul class="ticks blue">
     <li>מסלול מותאם לצרכים שלכם, לתקציב וליעדי הטיול</li>
     <li>עבודה מול ספקי תיירות: בתי מלון, חברות תחבורה ואתרי תיירות</li>

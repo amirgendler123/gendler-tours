@@ -54,10 +54,10 @@ header .wrap{display:flex;align-items:center;gap:16px;height:68px}
 .logo i{width:34px;height:34px;border-radius:10px;background:var(--blue);display:grid;place-items:center}
 .logo i svg{width:20px;height:20px}
 nav{display:flex;gap:2px;margin-inline-start:auto}
-nav a{text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;color:var(--soft);font-weight:500}
+nav a{white-space:nowrap;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;color:var(--soft);font-weight:500}
 nav a:hover{color:var(--acc);background:var(--sky)}
 .menu{display:none;margin-inline-start:auto;background:none;border:0;color:var(--ink);width:44px;height:44px;font-size:26px;cursor:pointer;border-radius:8px}
-@media (max-width:900px){
+@media (max-width:1020px){
  .menu{display:block}
  header nav{display:none;position:absolute;top:68px;inset-inline:0;background:var(--bg);border-bottom:1px solid var(--line);flex-direction:column;padding:8px 12px 16px;margin:0}
  header nav.open{display:flex}
@@ -186,7 +186,7 @@ footer .logo{color:#fff;margin-bottom:6px}
 footer nav{display:flex;flex-wrap:wrap;margin:0}
 footer nav a{padding:8px;color:#b9cbe2}
 footer nav a:hover{background:none;color:#fff}
-@media (min-width:901px){footer{padding-bottom:44px}}
+@media (min-width:1021px){footer{padding-bottom:44px}}
 
 
 .compare{background:var(--sky)}
@@ -207,7 +207,7 @@ footer nav a:hover{background:none;color:#fff}
 .faq details p{color:var(--soft);margin:0 0 18px}
 .hphone{text-decoration:none;font-weight:700;color:var(--ink);font-size:15px;white-space:nowrap}
 .hphone:hover{color:var(--acc)}
-@media (max-width:1060px){.hphone{display:none}}
+@media (max-width:1180px){.hphone{display:none}}
 .contact{background:var(--sky)}
 
 .hero .art{position:relative}
@@ -249,11 +249,14 @@ footer nav a:hover{background:none;color:#fff}
 .ex div{background:var(--sky);border-radius:14px;padding:18px 20px}
 .ex b{display:block;font-size:17px;margin-bottom:4px}.ex span{color:var(--soft);font-size:15px}
 @media (max-width:800px){.plan-grid{grid-template-columns:1fr;gap:28px}}
+.skip{position:absolute;top:-60px;inset-inline-start:12px;z-index:50;background:var(--blue);color:#fff;padding:10px 16px;border-radius:8px;text-decoration:none;font-weight:700}
+.skip:focus{top:12px}
 .float{position:fixed;bottom:16px;inset-inline:16px;z-index:30;display:none;box-shadow:0 8px 24px #0b2a5550}
-@media (max-width:900px){.float{display:flex}}
+@media (max-width:1020px){.float{display:flex}}
 </style>
 </head>
 <body>
+<a class="skip" href="#top">דלג לתוכן</a>
 
 <div class="draft">גרסת טיוטה: המסלולים, דוגמאות התוכניות ושיחת הוואטסאפ הם להמחשה.</div>
 
@@ -265,9 +268,8 @@ footer nav a:hover{background:none;color:#fff}
    <a href="#services">שירותים</a>
    <a href="#plan">תכנון טיול</a>
    <a href="#about">עליי</a>
-   <a href="#moto">אופנועים ואופניים</a>
+   <a href="#moto">אופנועים</a>
    <a href="#routes">מסלולים</a>
-   <a href="#how">איך זה עובד</a>
    <a href="#faq">שאלות</a>
    <a href="#contact">יצירת קשר</a>
   </nav>
@@ -564,6 +566,7 @@ footer nav a:hover{background:none;color:#fff}
    <a href="#routes">מסלולים</a>
    <a href="#about">עליי</a>
    <a href="#contact">יצירת קשר</a>
+   <a href="accessibility.html">הצהרת נגישות</a>
   </nav>
   <div>טלפון: <span data-phone>050-581-1444</span> · © <span id="year">2026</span> גנדלר טורס</div>
  </div>

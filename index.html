@@ -95,7 +95,7 @@ header .btn-wa{min-height:42px;padding:0 18px;font-size:15px}
 .wa-ic{width:22px;height:22px;flex:none}
 [data-phone]{direction:ltr;unicode-bidi:isolate}
 
-.hero{background:linear-gradient(180deg,var(--sky),var(--bg));padding:0}
+.hero{background:linear-gradient(180deg,light-dark(#dcedfb,#12294a),light-dark(#eef6fd,#10243e));padding:0;border-bottom:1px solid var(--line)}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px;align-items:center;padding-top:64px;padding-bottom:72px}
 .hero h1{font-size:clamp(36px,5.6vw,54px);line-height:1.06}
 .hero h1 span{color:var(--acc)}
@@ -328,7 +328,7 @@ footer nav a:hover{background:none;color:#fff}
 @media (max-width:520px){.dep-grid{grid-template-columns:1fr}}
 
 /* section backgrounds (alternating) */
-#about{background:var(--bg)}#departments{background:var(--sky)}#services{background:var(--bg)}#plan{background:var(--sky)}#reviews{background:var(--bg)}#gallery{background:var(--sky)}#how{background:var(--bg)}#routes{background:var(--sky)}#faq{background:var(--bg)}#contact{background:var(--sky)}
+#about{background:var(--bg)}#departments{background:var(--sky)}#services{background:var(--bg)}#plan{background:var(--sky)}#reviews{background:var(--navy)}#gallery{background:var(--bg)}#how{background:var(--sky)}#routes{background:var(--bg)}#faq{background:var(--sky)}#contact{background:var(--bg)}
 #plan .ex div{background:var(--card);border:1px solid var(--line)}
 
 .dep ul{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
@@ -339,6 +339,9 @@ footer nav a:hover{background:none;color:#fff}
 .float{position:fixed;bottom:16px;inset-inline:16px;z-index:30;display:none;box-shadow:0 8px 24px #0b2a5550}
 @media (max-width:1020px){.float{display:flex}}
 
+#reviews>.wrap>h2,#reviews>.wrap>.lead{color:#fff}#reviews>.wrap>.lead{opacity:.8}
+#reviews .rev{border-color:transparent;box-shadow:0 20px 40px -20px #0006}
+section+section{border-top:1px solid var(--line)}
 /* ===== mobile polish ===== */
 .d-short{display:none}
 .dep-ph+.ic{display:none}

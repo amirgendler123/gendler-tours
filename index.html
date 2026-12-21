@@ -127,6 +127,17 @@ header .btn-wa{min-height:42px;padding:0 18px;font-size:15px}
 .rev .who b{display:block}.rev .who span{font-size:14px;color:var(--soft)}
 .rev details summary{cursor:pointer;font-weight:700;color:var(--acc);list-style:none}.rev details summary::-webkit-details-marker{display:none}
 .rev details[open] summary{display:none}
+.hero-img{width:100%;height:auto;aspect-ratio:600/440;object-fit:cover;display:block;border-radius:24px;box-shadow:0 24px 60px -24px #0b2a5566}
+.gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:36px}
+.gal figure{margin:0;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:var(--sky)}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;inset-inline:0;bottom:0;padding:28px 12px 10px;color:#fff;font-size:14px;font-weight:700;background:linear-gradient(transparent,#0b2a55cc)}
+@media (max-width:900px){.gal{grid-template-columns:repeat(2,minmax(0,1fr))}.gal figure:first-child{grid-column:span 2;aspect-ratio:4/3}}
+.dep-ph{display:block;width:calc(100% + 44px);max-width:none;margin:-26px -22px 18px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:17px 17px 0 0}
+.gal-h{font-size:20px;margin:36px 0 0}.gal-h+.gal{margin-top:14px}
+.gal.gm{grid-template-columns:repeat(4,minmax(0,1fr))}.gal.gm figure{aspect-ratio:4/3}
+@media (max-width:900px){.gal.gm{grid-template-columns:repeat(2,minmax(0,1fr))}.gal.gm figure:first-child{grid-column:auto;aspect-ratio:4/3}}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:20px;margin-top:40px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px;box-shadow:0 1px 2px #0b2a550d}
 .card .ic{width:52px;height:52px;border-radius:14px;background:var(--sky);display:grid;place-items:center;margin-bottom:18px}
@@ -315,7 +326,7 @@ footer nav a:hover{background:none;color:#fff}
 @media (max-width:520px){.dep-grid{grid-template-columns:1fr}}
 
 /* section backgrounds (alternating) */
-#about{background:var(--bg)}#departments{background:var(--sky)}#services{background:var(--bg)}#plan{background:var(--sky)}#reviews{background:var(--bg)}#how{background:var(--sky)}#routes{background:var(--bg)}#faq{background:var(--sky)}#contact{background:var(--bg)}
+#about{background:var(--bg)}#departments{background:var(--sky)}#services{background:var(--bg)}#plan{background:var(--sky)}#reviews{background:var(--bg)}#gallery{background:var(--sky)}#how{background:var(--bg)}#routes{background:var(--sky)}#faq{background:var(--bg)}#contact{background:var(--sky)}
 #plan .ex div{background:var(--card);border:1px solid var(--line)}
 
 .dep ul{list-style:none;padding:0;margin:0 0 16px;display:grid;gap:8px}
@@ -340,6 +351,7 @@ footer nav a:hover{background:none;color:#fff}
    <a href="#departments">למי הטיול</a>
    <a href="#services">שירותים</a>
    <a href="#reviews">ממליצים</a>
+   <a href="#gallery">תמונות</a>
    <a href="#how">איך זה עובד</a>
    <a href="#faq">שאלות</a>
    <a href="#contact">יצירת קשר</a>
@@ -372,26 +384,7 @@ footer nav a:hover{background:none;color:#fff}
     <div class="msg in" style="--d:.4s">היי גיל, אנחנו משפחה עם 3 ילדים ורוצים 4 ימים בצפון בחופש. אפשר תוכנית?</div>
     <div class="msg out" style="--d:1.4s">בטח. אבנה לכם מסלול שמתאים לילדים, עצירות ולינה לכל לילה. מתי נוח לדבר?</div>
    </div>
-   <div aria-hidden="true">
-   <svg viewBox="0 0 600 440">
-    <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cc0f2"/><stop offset="1" stop-color="#dff0fc"/></linearGradient></defs>
-    <rect width="600" height="440" fill="url(#sky)"/>
-    <circle cx="430" cy="120" r="46" fill="#ffffff" opacity=".9"/>
-    <g fill="#fff" opacity=".7"><ellipse cx="140" cy="90" rx="60" ry="14"/><ellipse cx="180" cy="78" rx="36" ry="14"/><ellipse cx="520" cy="190" rx="44" ry="10"/></g>
-    <path d="M0 250 L80 185 L150 225 L230 150 L310 215 L380 168 L460 228 L530 182 L600 220 V440 H0Z" fill="#8fbfe6"/>
-    <path d="M0 295 L100 232 L180 278 L270 218 L360 282 L450 236 L530 276 L600 252 V440 H0Z" fill="#4f93d6"/>
-    <path d="M0 335 Q150 290 300 326 T600 316 V440 H0Z" fill="#1f67b8"/>
-    <path d="M0 382 Q200 344 360 372 T600 362 V440 H0Z" fill="#0b2a55"/>
-    <path d="M600 345 C470 352 420 372 330 382 C240 392 200 420 150 440" fill="none" stroke="#eef6fd" stroke-width="22" stroke-linecap="round"/>
-    <path d="M600 345 C470 352 420 372 330 382 C240 392 200 420 150 440" fill="none" stroke="#1f67b8" stroke-width="2" stroke-dasharray="12 12"/>
-    <g transform="translate(300 352)" stroke="#0b2a55" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-     <circle cx="0" cy="22" r="11"/><circle cx="38" cy="22" r="11"/>
-     <path d="M0 22 L14 8 L30 8 L38 22 M14 8 L22 -2 L30 -2"/>
-     <path d="M18 -6 L14 8 L26 8" stroke-width="5"/>
-     <circle cx="22" cy="-12" r="7" fill="#1662c4" stroke="none"/>
-    </g>
-   </svg>
-   </div>
+   <img class="hero-img" src="photos/hero-lake.jpg" alt="אגם ירוק בין הרים מיוערים בצפון איטליה" width="1200" height="880" fetchpriority="high">
   </div>
  </div>
 </section>
@@ -426,7 +419,7 @@ footer nav a:hover{background:none;color:#fff}
   <h2>למי הטיול?</h2>
   <p class="lead">תכנון טיול משפחתי, טיול זוגי, טיול לקבוצה או טיול אופנועים, בארץ ובחו״ל. לכל טיול יש דגש משלו.</p>
   <div class="dep-grid">
-   <div class="dep">
+   <div class="dep"><img class="dep-ph" src="photos/card-family.jpg" alt="ג׳ירפות בפארק ספארי" width="720" height="405" loading="lazy">
     <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8" cy="6" r="2.5"/><circle cx="16" cy="6" r="2.5"/><circle cx="12" cy="12" r="2"/><path d="M4 21v-5a4 4 0 0 1 8 0M12 21v-3a3 3 0 0 1 8-2v5"/></svg></div>
     <h3>משפחות</h3>
     <p>טיול שכולם נהנים בו, גם הילדים וגם ההורים.</p>
@@ -434,7 +427,7 @@ footer nav a:hover{background:none;color:#fff}
     <span class="tag">בארץ ובחו״ל</span>
     <a href="#contact" data-wa data-service="טיול משפחתי">לתכנון טיול משפחתי</a>
    </div>
-   <div class="dep">
+   <div class="dep"><img class="dep-ph" src="photos/card-couple.jpg" alt="מרתף יין עם מדפי בקבוקים" width="720" height="405" loading="lazy">
     <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="6" r="2.5"/><circle cx="15" cy="6" r="2.5"/><path d="M4 21v-5a5 5 0 0 1 10 0v5M10 21v-5a5 5 0 0 1 10 0v5"/></svg></div>
     <h3>זוגות</h3>
     <p>טיול רומנטי, בקצב של שניכם.</p>
@@ -442,7 +435,7 @@ footer nav a:hover{background:none;color:#fff}
     <span class="tag">בארץ ובחו״ל</span>
     <a href="#contact" data-wa data-service="טיול זוגי">לתכנון טיול זוגי</a>
    </div>
-   <div class="dep">
+   <div class="dep"><img class="dep-ph" src="photos/card-group.jpg" alt="רכבל מעל יער והרים" width="720" height="405" loading="lazy">
     <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="8" r="2"/><circle cx="19" cy="8" r="2"/><path d="M7 21v-5a5 5 0 0 1 10 0v5M2 19v-3a3 3 0 0 1 4-3M22 19v-3a3 3 0 0 0-4-3"/></svg></div>
     <h3>קבוצות</h3>
     <p>טיולים מאורגנים לוועדי עובדים, קהילות, מועדונים וחברים.</p>
@@ -450,7 +443,7 @@ footer nav a:hover{background:none;color:#fff}
     <span class="tag">בארץ ובחו״ל</span>
     <a href="#contact" data-wa data-service="טיול לקבוצה">לתכנון טיול לקבוצה</a>
    </div>
-   <div class="dep">
+   <div class="dep"><img class="dep-ph" src="photos/card-moto.jpg" alt="רוכב אופנוע עוצר מעל כביש הרים מתפתל" width="720" height="405" loading="lazy">
     <div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M5 17l4-6h6l4 6M9 11l2-4h3"/></svg></div>
     <h3>אופנועים ואופניים</h3>
     <span class="big">120+ מעברי הרים</span><p>מסלולי הרים מפותלים, מניסיון אישי.</p>
@@ -558,6 +551,28 @@ footer nav a:hover{background:none;color:#fff}
   <h2>ממליצים</h2>
   <p class="lead">מה כותבים מטיילים שיצאו לדרך עם תוכנית של גיל.</p>
   <div class="rev-list" id="revList"></div>
+ </div>
+</section>
+
+<section class="c-h" id="gallery">
+ <div class="wrap">
+  <h2>מהשטח</h2>
+  <p class="lead">תמונות מטיולים בחו״ל: אגמים, הרים, יין, מקומות שגם הילדים נהנים בהם, וכבישי הרים לרוכבים.</p>
+  <h3 class="gal-h">צפון איטליה</h3>
+  <div class="gal">
+   <figure><img src="photos/lake.jpg" alt="אגם ירוק בין הרים בצפון איטליה" width="720" height="960" loading="lazy"><figcaption>אגם בין ההרים</figcaption></figure>
+   <figure><img src="photos/garda.jpg" alt="שייט באגם, עם צוקים ירוקים מעל המים" width="720" height="960" loading="lazy"><figcaption>שייט באגם</figcaption></figure>
+   <figure><img src="photos/wine.jpg" alt="מדפים מלאים בבקבוקי יין במרתף אבן" width="720" height="960" loading="lazy"><figcaption>מרתף יין מקומי</figcaption></figure>
+   <figure><img src="photos/cablecar.jpg" alt="קרונית רכבל מעל יער אורנים והרים" width="720" height="960" loading="lazy"><figcaption>רכבל אל ההרים</figcaption></figure>
+   <figure><img src="photos/safari.jpg" alt="ג׳ירפות בפארק ספארי בין עצים ירוקים" width="720" height="960" loading="lazy"><figcaption>ספארי לכל המשפחה</figcaption></figure>
+  </div>
+  <h3 class="gal-h">טיולי אופנועים</h3>
+  <div class="gal gm">
+   <figure><img src="photos/moto-road.jpg" alt="רוכב אופנוע עומד ליד האופנוע מעל עמק וכביש הרים מתפתל" width="960" height="720" loading="lazy"><figcaption>עצירה מעל כביש הרים מתפתל</figcaption></figure>
+   <figure><img src="photos/moto-bikes.jpg" alt="שני אופנועי שטח חונים בצד כביש הרים" width="960" height="720" loading="lazy"><figcaption>הפסקה בדרך</figcaption></figure>
+   <figure><img src="photos/moto-lake-fog.jpg" alt="אגם כחול ויער, עם ערפל על ההרים" width="960" height="720" loading="lazy"><figcaption>אגם בערפל של בוקר</figcaption></figure>
+   <figure><img src="photos/moto-lake.jpg" alt="אגם רחב בין הרים מיוערים" width="960" height="720" loading="lazy"><figcaption>אגם בין ההרים</figcaption></figure>
+  </div>
  </div>
 </section>
 

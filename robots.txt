@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://amirgendler123.github.io/gendler-tours/sitemap.xml

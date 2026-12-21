@@ -734,11 +734,12 @@ form.addEventListener('submit', e => {
  const err = document.getElementById('e-name');
  if (!name) { err.textContent = 'נא לכתוב שם'; document.getElementById('f-name').focus(); return; }
  err.textContent = '';
- const lines = ['שלום גיל, הגעתי מהאתר של גנדלר טורס.', 'שם: ' + name, 'סוג שירות: ' + val('f-service')];
- if (val('f-date')) { const [y,m,dd] = val('f-date').split('-'); lines.push('תאריך: ' + dd + '/' + m + '/' + y); }
- if (val('f-people')) lines.push('מספר משתתפים: ' + val('f-people'));
- if (val('f-msg')) lines.push('', val('f-msg'));
- const url = waLink(lines.join('\n'));
+ const R = '\u200F';
+ const lines = ['שלום גיל, הגעתי מהאתר של גנדלר טורס ואשמח לתכנן טיול.', '', '• שם: ' + name, '• סוג שירות: ' + val('f-service')];
+ if (val('f-date')) { const [y,m,dd] = val('f-date').split('-'); lines.push('• תאריך: ' + dd + '/' + m + '/' + y); }
+ if (val('f-people')) lines.push('• מספר משתתפים: ' + val('f-people'));
+ if (val('f-msg')) lines.push('', 'הודעה:', val('f-msg'));
+ const url = waLink(lines.map(l => l ? R + l : l).join('\n'));
  const w = window.open(url, '_blank');
  if (w) w.opener = null;
  if (!w) location.href = url;

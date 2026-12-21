@@ -207,6 +207,8 @@ header .btn-wa{min-height:42px;padding:0 18px;font-size:15px}
 .ticks.blue{margin:0 0 28px}
 .ticks.blue li{font-size:17px}
 .about .btn{margin-top:4px}
+.photo-img{display:block;width:100%;max-width:380px;height:auto;aspect-ratio:4/5;object-fit:cover;margin-inline:auto;border-radius:24px;box-shadow:0 24px 60px -24px #0b2a5566}
+@media (max-width:800px){.photo-img{max-width:300px}}
 .photo{aspect-ratio:1;max-width:420px;margin-inline:auto;width:100%;border-radius:24px;background:var(--card);border:2px dashed var(--line);display:grid;place-items:center;color:var(--soft);font-size:15px;text-align:center;padding:20px}
 .photo svg{width:72px;height:72px;margin:0 auto 10px;display:block;opacity:.5}
 @media (max-width:800px){.about .wrap{grid-template-columns:1fr;gap:28px}.photo{max-width:320px;aspect-ratio:1}}
@@ -391,7 +393,7 @@ footer nav a:hover{background:none;color:#fff}
 
 <section class="about" id="about">
  <div class="wrap">
-  <div class="photo"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>כאן תיכנס תמונה של גיל</div></div>
+  <img class="photo-img" src="photos/gil.jpg" alt="גיל גנדלר, מדריך ומתכנן טיולים, מחייך" width="480" height="600" loading="lazy">
   <div>
    <h2>עליי</h2>
    <p class="lead">גיל גנדלר, מדריך טיולים עצמאי ויועץ לתכנון טיולים מאז 2010.</p>

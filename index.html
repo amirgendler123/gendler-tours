@@ -133,6 +133,7 @@ header .btn-wa{min-height:42px;padding:0 18px;font-size:15px}
 .rev{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 34px 28px;box-shadow:0 1px 2px #0b2a550d}
 .rev .stars{color:#f5b301;font-size:22px;letter-spacing:3px;line-height:1;margin-bottom:12px}
 .rev .q{font-size:21px;font-weight:700;line-height:1.45;margin:0 0 14px;color:var(--ink)}
+.rev .hl{color:var(--acc);font-weight:800}
 .rev .full p{margin:0 0 10px;color:var(--ink);font-size:17.5px;font-weight:500;line-height:1.65}
 .rev .who{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .rev .av{width:42px;height:42px;border-radius:50%;background:var(--sky);color:var(--acc);display:grid;place-items:center;font-weight:800}
@@ -806,12 +807,12 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>'
 
 const scene = h => `<svg viewBox="0 0 400 150" aria-hidden="true"><rect width="400" height="150" fill="#e3f1fc"/><circle cx="300" cy="50" r="22" fill="#fff"/><path d="M0 95 L80 55 L150 85 L240 40 L320 80 L400 60 V150 H0Z" fill="${h}" opacity=".55"/><path d="M0 120 Q120 90 220 112 T400 105 V150 H0Z" fill="${h}"/><path d="M400 128 C300 128 230 138 140 150" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>`;
 
-/* המלצות. כדי להוסיף המלצה: מעתיקים בלוק אחד, מחליפים שם, טיול, ציטוט קצר וטקסט מלא */
+/* המלצות. כדי להוסיף המלצה: מעתיקים בלוק אחד, מחליפים שם, טיול, הדגשות (hl) וטקסט מלא */
 const REVIEWS = [
- {name:'סיגל', trip:'טיול לסלוניקי',
+ {name:'סיגל', trip:'טיול לסלוניקי', hl:['תכננת לנו את הטיול לפרטי פרטים','אין ספק שאתה מספר אחת'],
   quote:'תכננת לנו את הטיול לפרטי פרטים. אין ספק שאתה מספר אחת!',
   full:['לגיל היקר,','נסעתי לטיול לסלוניקי וממש לא הצטערתי, כי הכל היה לשביעות רצוני, והרבה הרבה בזכותך!','תכננת לנו את הטיול לפרטי פרטים, המלצת לנו על מקומות, מסעדות, אמצעי תחבורה, מופעי תרבות, וכל דבר שעשוי לתרום לטיול.','ישבנו איתך שעות והענקת לנו מהידע הנרחב שלך, ואין ספק שאתה מספר אחת!!!','אני בטוחה שלטיול הבא נמשיך להיעזר רק בך!','תודה מקרב לב, סיגל']},
- {name:'אמיר', trip:'טיול זוגי לצפון איטליה',
+ {name:'אמיר', trip:'טיול זוגי לצפון איטליה', hl:['כל אחד מחמשת בתי המלון שסגרת בשבילנו היו בדיוק במקום','היה רומנטי','גם ברמת המחירים דייקת'],
   quote:'האגמים הסודיים וכל אחד מחמשת בתי המלון שסגרת בשבילנו היו בדיוק במקום!',
   full:['גיל, אין לי מילים איך לתאר כמה שעזרת לנו.','הטיול בצפון איטליה היה מדהים, האגמים הסודיים וכל אחד מחמשת בתי המלון שסגרת בשבילנו היו בדיוק במקום!','נהנינו מאוד, היה רומנטי כמו שהיה חשוב לי, והכל היה מדויק וכיף בדיוק כמו שתכננו.','גם ברמת המחירים דייקת והכנת אותנו כמו שצריך.','תודה רבה, ותהיה מוכן לקבל טלפון בקרוב לטיול סקי שאנחנו מתכננים :)']}
 ];
@@ -819,7 +820,7 @@ document.getElementById('revList').innerHTML = REVIEWS.map(r => `
  <figure class="rev" style="margin:0">
   <div class="stars" role="img" aria-label="5 כוכבים">★★★★★</div>
   <blockquote style="margin:0">
-   <div class="full">${r.full.map(x => '<p>' + esc(x) + '</p>').join('')}</div>
+   <div class="full">${r.full.map(x => '<p>' + (r.hl || []).reduce((t, h) => t.split(esc(h)).join('<b class="hl">' + esc(h) + '</b>'), esc(x)) + '</p>').join('')}</div>
   </blockquote>
   <figcaption class="who"><span class="av" aria-hidden="true">${r.name ? esc(r.name[0]) : '”'}</span><div>${r.name ? '<b>' + esc(r.name) + '</b><span>' + esc(r.trip) + '</span>' : '<b>' + esc(r.trip) + '</b>'}</div></figcaption>
  </figure>`).join('');

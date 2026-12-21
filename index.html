@@ -198,7 +198,12 @@ header .btn-wa{min-height:42px;padding:0 18px;font-size:15px}
 .cert{align-items:center}
 .cert-img{flex:none;width:120px;border-radius:8px;overflow:hidden;border:1px solid var(--line);display:block}
 .cert-img img{width:100%;height:auto;display:block}
-.cert b{display:block;font-size:16px}
+.cert{background:linear-gradient(135deg,light-dark(#eaf4fd,#132c50),var(--card));border:1.5px solid light-dark(#b9d7f3,#2a4f80);padding:16px 18px;gap:16px}
+.cert-t{display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center}
+.cert .seal{grid-row:span 2;width:40px;height:40px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center}.cert .seal svg{width:24px;height:24px}
+.cert b{display:block;font-size:18px;font-weight:800;color:var(--acc);line-height:1.25}
+.cert em{font-style:normal;font-size:15.5px;font-weight:600;color:var(--ink)}
+@media (max-width:640px){.cert-img{width:84px}.cert .seal{display:none}.cert-t{display:block}.cert b{font-size:17px}}
 .facts li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
 .facts b{display:block;font-size:20px;line-height:1.2;color:var(--acc)}
 .facts span{font-size:14px;color:var(--soft)}
@@ -441,9 +446,9 @@ section+section{border-top:1px solid var(--line)}
     <li><b>16 שנים</b><span>של ניסיון, מאז 2010</span></li>
     <li><b>בארץ ובחו״ל</b><span>טיולים מודרכים ומתוכננים</span></li>
     <li><b>120+</b><span>מעברי הרים באופנוע, 10 שנים ברציפות</span></li>
-    <li><b>משרד התיירות</b><span>תעודה רשמית</span></li>
+    <li><b>שירותי קרקע</b><span>מלונות, רכבים ושייט, הכל עליי</span></li>
    </ul>
-   <div class="cert"><a href="certificate.jpg?v=2" target="_blank" rel="noopener" class="cert-img"><img src="certificate.jpg?v=2" alt="תעודת סיום לימודי סוכני נסיעות ויועצי תיירות של גיל גנדלר" width="1100" height="778" loading="lazy"></a><span><b>תעודה רשמית של משרד התיירות</b>סוכן נסיעות ויועץ תיירות</span></div>
+   <div class="cert"><a href="certificate.jpg?v=2" target="_blank" rel="noopener" class="cert-img"><img src="certificate.jpg?v=2" alt="תעודת סיום לימודי סוכני נסיעות ויועצי תיירות של גיל גנדלר" width="1100" height="778" loading="lazy"></a><span class="cert-t"><i class="seal" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M9 14.5 8 22l4-2 4 2-1-7.5"/><path d="m9.5 9 1.7 1.7L14.5 7.5"/></svg></i><b>תעודה רשמית של משרד התיירות</b><em>סוכן נסיעות ויועץ תיירות</em></span></div>
    <ul class="ticks blue">
     <li>מסלול מותאם לצרכים שלכם, לתקציב וליעדי הטיול</li>
     <li>עבודה מול ספקי תיירות: בתי מלון, חברות תחבורה ואתרי תיירות</li>

@@ -275,8 +275,8 @@ footer nav a:hover{background:none;color:#fff}
    <a href="#services">שירותים</a>
    <a href="#plan">תכנון טיול</a>
    <a href="#about">עליי</a>
-   <a href="#moto">אופנועים</a>
    <a href="#routes">מסלולים</a>
+   <a href="#moto">אופנועים</a>
    <a href="#faq">שאלות</a>
    <a href="#contact">יצירת קשר</a>
   </nav>
@@ -302,8 +302,8 @@ footer nav a:hover{background:none;color:#fff}
   <div class="art">
    <div class="chat" aria-label="דוגמה לשיחת וואטסאפ עם גיל">
     <div class="chat-top"><i>ג</i><div><b>גיל גנדלר</b><small>גנדלר טורס</small></div></div>
-    <div class="msg in" style="--d:.4s">היי גיל, אנחנו 10 רוכבים ורוצים 3 ימים בצפון באביב. אפשר?</div>
-    <div class="msg out" style="--d:1.4s">בטח. אבנה לכם מסלול, עצירות ולינה לכל הלילות. מתי נוח לדבר?</div>
+    <div class="msg in" style="--d:.4s">היי גיל, אנחנו משפחה עם 3 ילדים ורוצים 4 ימים בצפון בחופש. אפשר תוכנית?</div>
+    <div class="msg out" style="--d:1.4s">בטח. אבנה לכם מסלול שמתאים לילדים, עצירות ולינה לכל לילה. מתי נוח לדבר?</div>
    </div>
    <div aria-hidden="true">
    <svg viewBox="0 0 600 440">
@@ -374,11 +374,11 @@ footer nav a:hover{background:none;color:#fff}
     <a class="btn btn-wa" data-wa data-service="תכנון טיול אישי" href="#contact">לתכנון הטיול שלכם</a>
    </div>
    <div class="itin" aria-label="דוגמה לתוכנית טיול">
-    <div class="itin-top"><b>תוכנית לדוגמה</b><span>3 ימים בצפון · קבוצת רוכבים</span></div>
+    <div class="itin-top"><b>תוכנית לדוגמה</b><span>3 ימים בצפון · משפחה עם ילדים</span></div>
     <ol>
-     <li><i>יום 1</i><div><b>יציאה צפונה</b><span>נקודת מפגש, עצירת בוקר, תצפית ראשונה ולינה בגליל</span></div></li>
-     <li><i>יום 2</i><div><b>רמת הגולן</b><span>כבישים מתפתלים, ארוחת צהריים בדרך ולינה באזור</span></div></li>
-     <li><i>יום 3</i><div><b>חזרה בדרך אחרת</b><span>מסלול חזרה שונה, עצירת סיום ופיזור</span></div></li>
+     <li><i>יום 1</i><div><b>יציאה צפונה</b><span>נסיעה נוחה עם עצירות, מסלול הליכה קצר ולינה בגליל</span></div></li>
+     <li><i>יום 2</i><div><b>רמת הגולן</b><span>תצפיות, פעילות לילדים, ארוחת צהריים בדרך ולינה באזור</span></div></li>
+     <li><i>יום 3</i><div><b>חזרה בדרך אחרת</b><span>מסלול חזרה שונה, עם עצירה אחרונה לפני הבית</span></div></li>
     </ol>
    </div>
   </div>
@@ -448,6 +448,15 @@ footer nav a:hover{background:none;color:#fff}
  </div>
 </section>
 
+
+<section class="c-h" id="routes">
+ <div class="wrap">
+  <h2>דוגמאות מסלולים</h2>
+  <p class="lead">כל מסלול נבנה מחדש לפי הקבוצה, העונה והקצב. אלה כמה כיוונים לדוגמה.</p>
+  <div class="routes" id="routeList"></div>
+ </div>
+</section>
+
 <section class="moto" id="moto">
  <div class="wrap">
   <div>
@@ -466,14 +475,6 @@ footer nav a:hover{background:none;color:#fff}
    <div><b>רוכב יחיד</b><span>מסלול ותוכנית מלאה, או רכיבה משותפת איתי.</span></div>
    <div><b>קבוצת רוכבים</b><span>מועדון, חברים או קבוצה מאורגנת. אני מוביל מקדימה.</span></div>
   </div>
- </div>
-</section>
-
-<section class="c-h" id="routes">
- <div class="wrap">
-  <h2>דוגמאות מסלולים</h2>
-  <p class="lead">כל מסלול נבנה מחדש לפי הקבוצה, העונה והקצב. אלה כמה כיוונים לדוגמה.</p>
-  <div class="routes" id="routeList"></div>
  </div>
 </section>
 
@@ -591,9 +592,9 @@ const PHONE_SHOW = '050-581-1444';
 
 /* מסלולים לדוגמה. כדי להוסיף מסלול, מעתיקים שורה ומשנים את הטקסט */
 const ROUTES = [
- {area:'צפון', title:'גליל עליון ורמת הגולן', type:'טיול אופנועים', text:'כבישים מתפתלים, תצפיות ועצירות לאוכל לאורך הדרך.', hue:'#2f7fd0'},
+ {area:'צפון', title:'גליל עליון ורמת הגולן', type:'תכנון טיול אישי', text:'כמה ימים בצפון, עם תצפיות, עצירות לאוכל ולינה לכל לילה.', hue:'#2f7fd0'},
  {area:'מרכז', title:'הרי ירושלים', type:'טיול מודרך', text:'יום טיול למשפחה או לקבוצה, בקצב נוח ועם הסברים בדרך.', hue:'#4b9be0'},
- {area:'דרום', title:'הנגב והמכתשים', type:'תכנון טיול אישי', text:'תוכנית לכמה ימים במדבר, עם מסלול, עצירות ולינה.', hue:'#1a5aa8'}
+ {area:'דרום', title:'הנגב והמכתשים', type:'טיול אופנועים', text:'כבישי מדבר פתוחים, תצפיות על המכתש ועצירות לאורך הדרך.', hue:'#1a5aa8'}
 ];
 
 const waLink = text => 'https://wa.me/' + PHONE + (text ? '?text=' + encodeURIComponent(text) : '');

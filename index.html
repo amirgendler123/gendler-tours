@@ -434,6 +434,22 @@ html.a11y-links a{text-decoration:underline!important;text-underline-offset:3px;
 html.a11y-font body,html.a11y-font body *{font-family:Arial,sans-serif!important;letter-spacing:.01em}
 html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 html.a11y-still .rv{opacity:1!important;transform:none!important}
+
+/* ===== mobile hero: photo as background ===== */
+@media (max-width:800px){
+ .hero{position:relative;background:#0b2a55 url(photos/hero-lake.jpg) center 40%/cover no-repeat;border-bottom:0}
+ .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b2a5599 0%,#0b2a5552 40%,#0b2a55b3 75%,#0b2a55e0 100%)}
+ .hero .wrap{position:relative;z-index:1;padding-top:40px;padding-bottom:40px}
+ .hero .art{display:none}
+ .hero h1,.hero h1 span{color:#fff}
+ .hero h1 span{color:#9fd3ff}
+ .hero .kicker{color:#cfe6ff}
+ .hero p{color:#eaf3ff}
+ .hero .btn-line{color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffaa;background:#ffffff14}
+ .hero .pills{border-top-color:#ffffff40}
+ .hero .pills li{color:#fff}
+ .hero .pills.trust li::before{background:#ffffff26;color:#fff}
+}
 </style>
 </head>
 <body>

@@ -338,12 +338,48 @@ footer nav a:hover{background:none;color:#fff}
 .dep p{margin-bottom:12px;color:var(--ink);font-weight:500}
 .float{position:fixed;bottom:16px;inset-inline:16px;z-index:30;display:none;box-shadow:0 8px 24px #0b2a5550}
 @media (max-width:1020px){.float{display:flex}}
+
+/* ===== mobile polish ===== */
+.d-short{display:none}
+.dep-ph+.ic{display:none}
+.c-h>.wrap>h2::after{content:"";display:block;width:44px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--acc),#5fb4f0);margin:14px auto 0}
+@media (max-width:800px){
+ .hero .art{order:0}
+ .hero .wrap{padding-top:22px;padding-bottom:44px}
+ .hero h1{font-size:38px}
+ .hero p{font-size:17.5px}
+ .hero .chat{display:none}
+ .hero-img{aspect-ratio:16/10;border-radius:20px}
+ .pills{gap:8px 14px;margin-top:22px}
+ .pills li{font-size:14px;line-height:1.35}
+ .photo-img{max-width:240px}
+}
+@media (max-width:640px){
+ .d-long{display:none}.d-short{display:inline}
+ section{padding:48px 0}
+ h2{font-size:28px}
+ .lead{font-size:16.5px}
+ .dep-grid,.routes,.ex,.gal.gm{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding:6px 20px 16px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .dep-grid::-webkit-scrollbar,.routes::-webkit-scrollbar,.ex::-webkit-scrollbar,.gal.gm::-webkit-scrollbar{display:none}
+ .dep-grid>*,.routes>*,.ex>*{flex:0 0 84%;scroll-snap-align:center}
+ .gal.gm>*{flex:0 0 78%;scroll-snap-align:center}
+ .swipe{display:flex!important}
+ .steps ol{gap:0;margin-top:28px}
+ .steps li{display:grid;grid-template-columns:40px 1fr;column-gap:14px;padding:16px 0;border-top:1px solid var(--line)}
+ .steps li:first-child{border-top:1px solid var(--line)}
+ .steps li::before{grid-row:span 2;margin:0}
+ .steps li b{font-size:17px;margin-bottom:2px}
+ .card,.rev{padding:24px 22px}
+ .ground{padding:22px}
+ .final{padding:48px 0}
+}
+.swipe{display:none;align-items:center;justify-content:center;gap:6px;font-size:13px;color:var(--soft);margin-top:4px}
 </style>
 </head>
 <body>
 <a class="skip" href="#top">דלג לתוכן</a>
 
-<div class="draft">גרסת טיוטה: המסלולים, דוגמאות התוכניות ושיחת הוואטסאפ הם להמחשה.</div>
+<div class="draft"><span class="d-long">גרסת טיוטה: המסלולים, דוגמאות התוכניות ושיחת הוואטסאפ הם להמחשה.</span><span class="d-short">גרסת טיוטה: חלק מהדוגמאות להמחשה.</span></div>
 
 <header>
  <div class="wrap">
@@ -373,7 +409,7 @@ footer nav a:hover{background:none;color:#fff}
   <div>
    <span class="kicker">מדריך ומתכנן טיולים, בארץ ובחו״ל</span>
    <h1>טיול שמתוכנן <span>עד הפרט האחרון</span></h1>
-   <p>אני גיל גנדלר, מדריך טיולים עצמאי מאז 2010. אני מתכנן טיולים מכל הסוגים, בארץ ובחו״ל: תוכניות מלאות למי שיוצא לבד, הדרכה בשטח למשפחות ולקבוצות, וגם טיולי אופנועים ואופניים.</p>
+   <p>אני גיל גנדלר. מאז 2010 אני מתכנן ומדריך טיולים בארץ ובחו״ל, למשפחות, לזוגות, לקבוצות ולרוכבי אופנועים. אתם מספרים לי מה חשוב לכם, ואני בונה טיול שמתאים בדיוק לכם.</p>
    <div class="cta">
     <a class="btn btn-wa" data-wa href="#contact"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>לתכנון טיול בוואטסאפ</a>
     <a class="btn btn-line" href="#services">לשירותים</a>
@@ -454,6 +490,7 @@ footer nav a:hover{background:none;color:#fff}
     <a href="#contact" data-wa data-service="טיול אופנועים או אופניים">לתכנון טיול רכיבה</a>
    </div>
   </div>
+  <div class="swipe" aria-hidden="true">‹ החליקו לעוד ›</div>
  </div>
 </section>
 
@@ -545,6 +582,7 @@ footer nav a:hover{background:none;color:#fff}
    <div><b>יום טיול לקבוצה מאורגנת</b><span>ועד עובדים, קהילה או מועדון: תוכנית יום מלאה, תחבורה ואתרים</span></div>
    <div><b>טיול ברכב בארץ</b><span>כמה ימים בצפון או בדרום, עם תוכנית לכל יום</span></div>
   </div>
+  <div class="swipe" aria-hidden="true">‹ החליקו לעוד ›</div>
  </div>
 </section>
 
@@ -596,6 +634,7 @@ footer nav a:hover{background:none;color:#fff}
   <h2>דוגמאות מסלולים</h2>
   <p class="lead">כל מסלול נבנה מחדש לפי הקבוצה, העונה והקצב. אלה כמה כיוונים לדוגמה.</p>
   <div class="routes" id="routeList"></div>
+  <div class="swipe" aria-hidden="true">‹ החליקו לעוד ›</div>
  </div>
 </section>
 

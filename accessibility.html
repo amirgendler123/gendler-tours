@@ -31,6 +31,27 @@ li{margin-bottom:6px}
 .box{background:var(--sky);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
 .box p{margin:4px 0}
 [dir=ltr]{unicode-bidi:isolate}
+/* ===== accessibility widget ===== */
+#a11y-btn{position:fixed;left:16px;bottom:24px;z-index:40;width:52px;height:52px;border-radius:50%;border:0;background:#1662c4;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 24px -8px #0b2a5599}
+#a11y-btn svg{width:30px;height:30px}
+#a11y-btn:focus-visible,#a11y-panel button:focus-visible,#a11y-panel a:focus-visible{outline:3px solid #f5b301;outline-offset:2px}
+#a11y-panel{position:fixed;left:16px;bottom:88px;z-index:41;width:min(300px,calc(100vw - 32px));background:#fff;color:#10223a;border-radius:16px;box-shadow:0 24px 50px -16px #0b2a5588;padding:16px;display:none;font:15px/1.4 Heebo,Arial,sans-serif;direction:rtl}
+#a11y-panel.open{display:block}
+#a11y-panel h2{font-size:18px;margin:0 0 12px;color:#10223a}
+#a11y-panel .g{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#a11y-panel button.o{border:1.5px solid #dbe7f3;background:#f4f9fe;color:#10223a;border-radius:10px;padding:10px 8px;font:600 14px Heebo,Arial,sans-serif;cursor:pointer;text-align:center}
+#a11y-panel button.o[aria-pressed="true"]{background:#1662c4;border-color:#1662c4;color:#fff}
+#a11y-panel .row{display:flex;justify-content:space-between;align-items:center;margin-top:12px;gap:8px}
+#a11y-panel .row a{color:#1662c4;font-weight:700}
+#a11y-panel .x{position:absolute;top:10px;left:10px;width:32px;height:32px;border-radius:8px;border:0;background:#eef6fd;color:#10223a;font-size:18px;cursor:pointer}
+@media (max-width:1020px){#a11y-btn{bottom:84px;width:46px;height:46px}#a11y-panel{bottom:140px}}
+html.a11y-contrast body>*:not(#a11y-btn):not(#a11y-panel){filter:contrast(1.35)}
+html.a11y-gray body>*:not(#a11y-btn):not(#a11y-panel){filter:grayscale(1)}
+html.a11y-contrast.a11y-gray body>*:not(#a11y-btn):not(#a11y-panel){filter:grayscale(1) contrast(1.35)}
+html.a11y-links a{text-decoration:underline!important;text-underline-offset:3px;outline:2px dashed #f5b301;outline-offset:2px}
+html.a11y-font body,html.a11y-font body *{font-family:Arial,sans-serif!important;letter-spacing:.01em}
+html.a11y-still *,html.a11y-still *::before,html.a11y-still *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+html.a11y-still .rv{opacity:1!important;transform:none!important}
 </style>
 </head>
 <body>
@@ -67,5 +88,46 @@ li{margin-bottom:6px}
   <p>בפנייה, כדאי לכתוב באיזה עמוד הייתה הבעיה, מה ניסיתם לעשות, ובאיזה מכשיר ודפדפן השתמשתם.</p>
  </div>
 </main>
+<button id="a11y-btn" type="button" aria-label="תפריט נגישות" aria-expanded="false" aria-controls="a11y-panel"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="4" r="2"/><path d="M4 7.5c2.6.7 5.3 1 8 1s5.4-.3 8-1l.5 1.9c-2.1.6-4.3.9-6.5 1.1V14l2.5 7.2-1.9.7L12 15.3l-2.6 6.6-1.9-.7L10 14v-3.5C7.8 10.3 5.6 10 3.5 9.4z"/></svg></button>
+<div id="a11y-panel" role="dialog" aria-modal="false" aria-labelledby="a11y-title">
+ <button class="x" type="button" aria-label="סגירת תפריט הנגישות">×</button>
+ <h2 id="a11y-title">נגישות</h2>
+ <div class="g">
+  <button class="o" type="button" data-z="1">הגדלת טקסט +</button>
+  <button class="o" type="button" data-z="-1">הקטנת טקסט −</button>
+  <button class="o" type="button" data-t="contrast" aria-pressed="false">ניגודיות גבוהה</button>
+  <button class="o" type="button" data-t="gray" aria-pressed="false">גווני אפור</button>
+  <button class="o" type="button" data-t="links" aria-pressed="false">הדגשת קישורים</button>
+  <button class="o" type="button" data-t="font" aria-pressed="false">גופן קריא</button>
+  <button class="o" type="button" data-t="still" aria-pressed="false">עצירת אנימציות</button>
+  <button class="o" type="button" data-reset>איפוס</button>
+ </div>
+ <div class="row"><a href="accessibility.html">הצהרת נגישות</a></div>
+</div>
+<script>
+/* תפריט נגישות: הבחירות נשמרות בדפדפן של המבקר */
+(() => {
+ const KEY = 'gt-a11y', root = document.documentElement, btn = document.getElementById('a11y-btn'), panel = document.getElementById('a11y-panel');
+ let st = {}; try { st = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
+ const base = parseFloat(getComputedStyle(root).zoom) || 1;
+ function apply() {
+  ['contrast','gray','links','font','still'].forEach(t => { root.classList.toggle('a11y-' + t, !!st[t]); const b = panel.querySelector(`[data-t="${t}"]`); if (b) b.setAttribute('aria-pressed', !!st[t]); });
+  document.body.style.zoom = st.z ? String(1 + st.z * 0.1) : '';
+  try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {}
+ }
+ const open = v => { panel.classList.toggle('open', v); btn.setAttribute('aria-expanded', v); if (v) panel.querySelector('button.o').focus(); };
+ btn.addEventListener('click', () => open(!panel.classList.contains('open')));
+ panel.querySelector('.x').addEventListener('click', () => { open(false); btn.focus(); });
+ document.addEventListener('keydown', e => { if (e.key === 'Escape' && panel.classList.contains('open')) { open(false); btn.focus(); } });
+ panel.addEventListener('click', e => {
+  const b = e.target.closest('button.o'); if (!b) return;
+  if (b.dataset.z) st.z = Math.max(-2, Math.min(4, (st.z || 0) + +b.dataset.z));
+  else if (b.dataset.t) st[b.dataset.t] = !st[b.dataset.t];
+  else if ('reset' in b.dataset) st = {};
+  apply();
+ });
+ apply();
+})();
+</script>
 </body>
 </html>

@@ -84,9 +84,9 @@ header .btn-wa{min-height:42px;padding:0 18px;font-size:15px}
 .hero p{font-size:19px;color:var(--soft);max-width:36ch}
 .hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hero .art svg{width:100%;height:auto;display:block;border-radius:24px;box-shadow:0 24px 60px -24px #0b2a5566}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;padding:0;list-style:none}
-.pills.trust li::before{content:"✓";color:var(--acc);font-weight:800;margin-inline-end:6px}
-.pills li{font-size:14px;font-weight:500;color:var(--soft);background:var(--card);border:1px solid var(--line);padding:6px 14px;border-radius:999px}
+.pills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;margin-top:30px;padding:18px 0 0;list-style:none;border-top:1px solid var(--line);max-width:520px}
+.pills.trust li::before{content:"✓";flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--sky);color:var(--acc);font-size:12px;font-weight:800;margin-inline-end:8px}
+.pills li{font-size:15px;font-weight:500;color:var(--ink);display:flex;align-items:center}
 @media (max-width:800px){
  .hero .wrap{grid-template-columns:1fr;padding-top:28px;gap:28px}
  .hero .art{order:-1}
@@ -290,7 +290,7 @@ footer nav a:hover{background:none;color:#fff}
     <a class="btn btn-wa" data-wa href="#contact"><svg class="wa-ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.6-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.3c0-.1-.2-.2-.5-.3Z"/></svg>לתכנון טיול בוואטסאפ</a>
     <a class="btn btn-line" href="#services">לשירותים</a>
    </div>
-   <ul class="pills trust"><li>מדריך עצמאי מאז 2010</li><li>תעודה רשמית של משרד התיירות</li><li>בארץ ובחו״ל</li></ul>
+   <ul class="pills trust"><li>מדריך עצמאי מאז 2010</li><li>תעודה רשמית של משרד התיירות</li><li>טיולים בארץ ובחו״ל</li><li>התאמה לתקציב שלכם</li><li>ליווי מהתכנון ועד סוף הטיול</li><li>מומחה לאופנועים ואופניים</li></ul>
   </div>
   <div class="art">
    <div class="chat" aria-label="דוגמה לשיחת וואטסאפ עם גיל">
@@ -327,17 +327,17 @@ footer nav a:hover{background:none;color:#fff}
   <h2>שירותים</h2>
   <p class="lead">אתם בוחרים כמה אני מעורב: שאבנה לכם תוכנית ותצאו לבד, שאוביל אתכם בשטח, או שארכב בראש הקבוצה.</p>
   <div class="cards">
+   <div class="card">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M10 22l1-7-2-2 1-5h4l1 5-2 2 1 7M7 10l3-2M17 10l-3-2"/></svg></div>
+    <h3>טיול מודרך בשטח</h3>
+    <p>אני מגיע איתכם, מוביל את המסלול ומסביר על המקום לאורך הדרך, בארץ ובחו״ל. מתאים למשפחות, לקבוצות קטנות ולקבוצות מאורגנות כמו ועדי עובדים, קהילות ומועדונים.</p>
+   </div>
    <div class="card hot">
     <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></div>
     <span class="badge">הכי מבוקש</span>
     <h3>תכנון טיול אישי</h3>
     <p>אתם יוצאים לבד, ואני בונה לכם תוכנית מלאה לפי הצרכים, התקציב ויעדי הטיול: מסלול, עצירות, מקומות לינה וסדר יום.</p>
     <a class="more" href="#plan">מה מקבלים בתוכנית</a>
-   </div>
-   <div class="card">
-    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M10 22l1-7-2-2 1-5h4l1 5-2 2 1 7M7 10l3-2M17 10l-3-2"/></svg></div>
-    <h3>טיול מודרך בשטח</h3>
-    <p>אני מגיע איתכם, מוביל את המסלול ומסביר על המקום לאורך הדרך, בארץ ובחו״ל. מתאים למשפחות, לקבוצות קטנות ולקבוצות מאורגנות כמו ועדי עובדים, קהילות ומועדונים.</p>
    </div>
    <div class="card">
     <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M5 17l4-6h6l4 6M9 11l2-4h3"/></svg></div>
@@ -352,7 +352,7 @@ footer nav a:hover{background:none;color:#fff}
 <section class="plan" id="plan">
  <div class="wrap">
   <h2>תכנון טיול אישי: יוצאים לבד, עם תוכנית מלאה ביד</h2>
-  <p class="lead">זה השירות שהכי מבקשים ממני. אני בונה את כל הטיול מראש, לפי הצרכים, התקציב ויעדי הטיול, ואתם מטיילים בקצב שלכם.</p>
+  <p class="lead">אני בונה את כל הטיול מראש, לפי הצרכים, התקציב ויעדי הטיול, ואתם מטיילים בקצב שלכם.</p>
   <div class="plan-grid">
    <div>
     <h3>מה תקבלו ממני</h3>

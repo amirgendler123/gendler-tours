@@ -133,7 +133,7 @@ header .btn-wa{min-height:42px;padding:0 18px;font-size:15px}
 .rev{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:34px 34px 28px;box-shadow:0 1px 2px #0b2a550d}
 .rev .stars{color:#f5b301;font-size:22px;letter-spacing:3px;line-height:1;margin-bottom:12px}
 .rev .q{font-size:21px;font-weight:700;line-height:1.45;margin:0 0 14px;color:var(--ink)}
-.rev .full p{margin:0 0 10px;color:var(--soft)}
+.rev .full p{margin:0 0 8px;color:var(--soft);font-size:15.5px;line-height:1.6}
 .rev .who{display:flex;align-items:center;gap:12px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .rev .av{width:42px;height:42px;border-radius:50%;background:var(--sky);color:var(--acc);display:grid;place-items:center;font-weight:800}
 .rev .who b{display:block}.rev .who span{font-size:14px;color:var(--soft)}
@@ -819,7 +819,7 @@ document.getElementById('revList').innerHTML = REVIEWS.map(r => `
  <figure class="rev" style="margin:0">
   <div class="stars" role="img" aria-label="5 כוכבים">★★★★★</div>
   <blockquote style="margin:0"><p class="q">${esc(r.quote)}</p>
-   <details><summary>להמלצה המלאה</summary><div class="full">${r.full.map(x => '<p>' + esc(x) + '</p>').join('')}</div></details>
+   <div class="full">${r.full.map(x => '<p>' + esc(x) + '</p>').join('')}</div>
   </blockquote>
   <figcaption class="who"><span class="av" aria-hidden="true">${r.name ? esc(r.name[0]) : '”'}</span><div>${r.name ? '<b>' + esc(r.name) + '</b><span>' + esc(r.trip) + '</span>' : '<b>' + esc(r.trip) + '</b>'}</div></figcaption>
  </figure>`).join('');

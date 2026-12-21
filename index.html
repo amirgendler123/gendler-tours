@@ -666,7 +666,11 @@ const ROUTES = [
  {area:'דרום', title:'הנגב והמכתשים', type:'טיול אופנועים', text:'כבישי מדבר פתוחים, תצפיות על המכתש ועצירות לאורך הדרך.', hue:'#1a5aa8'}
 ];
 
-const waLink = text => 'https://wa.me/' + PHONE + (text ? '?text=' + encodeURIComponent(text) : '');
+/* בטלפון: wa.me פותח את האפליקציה ישר. במחשב: וואטסאפ ווב ישר לצ'אט, בלי עמוד הביניים של וואטסאפ */
+const IS_MOBILE = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Mac/.test(navigator.platform));
+const waLink = text => IS_MOBILE
+ ? 'https://wa.me/' + PHONE + (text ? '?text=' + encodeURIComponent(text) : '')
+ : 'https://web.whatsapp.com/send?phone=' + PHONE + (text ? '&text=' + encodeURIComponent(text) : '');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
 const scene = h => `<svg viewBox="0 0 400 150" aria-hidden="true"><rect width="400" height="150" fill="#e3f1fc"/><circle cx="300" cy="50" r="22" fill="#fff"/><path d="M0 95 L80 55 L150 85 L240 40 L320 80 L400 60 V150 H0Z" fill="${h}" opacity=".55"/><path d="M0 120 Q120 90 220 112 T400 105 V150 H0Z" fill="${h}"/><path d="M400 128 C300 128 230 138 140 150" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/></svg>`;

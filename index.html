@@ -57,7 +57,12 @@ header .wrap{display:flex;align-items:center;gap:16px;height:68px}
 .logo{font-size:23px}
 nav{display:flex;gap:2px;margin-inline-start:auto}
 nav a{white-space:nowrap;text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px;color:var(--soft);font-weight:500}
-nav a:hover{color:var(--acc);background:var(--sky)}
+nav a:hover{color:var(--acc)}
+header nav{gap:6px}
+header nav a{position:relative;font-size:16px}
+header nav a::after{content:"";position:absolute;inset-inline:12px;bottom:4px;height:2px;border-radius:2px;background:var(--acc);transform:scaleX(0);transition:transform .2s}
+header nav a:hover::after,header nav a.on::after{transform:scaleX(1)}
+header nav a.on{color:var(--acc)}
 .menu{display:none;margin-inline-start:auto;background:none;border:0;color:var(--ink);width:44px;height:44px;font-size:26px;cursor:pointer;border-radius:8px}
 @media (max-width:1020px){
  .menu{display:block}
@@ -161,7 +166,7 @@ header .btn-wa{min-height:42px;padding:0 18px;font-size:15px}
 .ticks.blue{margin:0 0 28px}
 .ticks.blue li{font-size:17px}
 .about .btn{margin-top:4px}
-.photo{aspect-ratio:4/5;border-radius:24px;background:var(--card);border:2px dashed var(--line);display:grid;place-items:center;color:var(--soft);font-size:15px;text-align:center;padding:20px}
+.photo{aspect-ratio:1;max-width:420px;margin-inline:auto;width:100%;border-radius:24px;background:var(--card);border:2px dashed var(--line);display:grid;place-items:center;color:var(--soft);font-size:15px;text-align:center;padding:20px}
 .photo svg{width:72px;height:72px;margin:0 auto 10px;display:block;opacity:.5}
 @media (max-width:800px){.about .wrap{grid-template-columns:1fr;gap:28px}.photo{max-width:320px;aspect-ratio:1}}
 
@@ -278,6 +283,10 @@ footer nav a:hover{background:none;color:#fff}
 .dep a:hover{text-decoration:underline}
 @media (max-width:1000px){.dep-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.dep-grid{grid-template-columns:1fr}}
+
+/* section backgrounds (alternating) */
+#about{background:var(--bg)}#departments{background:var(--sky)}#services{background:var(--bg)}#plan{background:var(--sky)}#how{background:var(--bg)}#routes{background:var(--sky)}#faq{background:var(--bg)}#contact{background:var(--sky)}
+#plan .ex div{background:var(--card);border:1px solid var(--line)}
 .float{position:fixed;bottom:16px;inset-inline:16px;z-index:30;display:none;box-shadow:0 8px 24px #0b2a5550}
 @media (max-width:1020px){.float{display:flex}}
 </style>
@@ -292,11 +301,10 @@ footer nav a:hover{background:none;color:#fff}
   <a class="logo" href="#top"><svg class="mark" viewBox="0 0 120 120" aria-hidden="true"><rect width="120" height="120" rx="28" fill="#1662c4"/><path d="M90 40L72 22 58 36 46 26 28 44v32l20 20h28l16-16V62H64" fill="none" stroke="#fff" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/><path d="M90 40L72 22 58 36 46 26 28 44v32l20 20h28l16-16V62H64" fill="none" stroke="#111820" stroke-width="2.6" stroke-dasharray="5 5" stroke-linejoin="round"/></svg>גנדלר טורס</a>
   <button class="menu" id="menu" aria-label="תפריט" aria-expanded="false" aria-controls="nav">☰</button>
   <nav id="nav">
-   <a href="#services">שירותים</a>
-   <a href="#departments">למי הטיול</a>
-   <a href="#plan">תכנון טיול</a>
    <a href="#about">עליי</a>
-   <a href="#routes">מסלולים</a>
+   <a href="#departments">למי הטיול</a>
+   <a href="#services">שירותים</a>
+   <a href="#how">איך זה עובד</a>
    <a href="#faq">שאלות</a>
    <a href="#contact">יצירת קשר</a>
   </nav>
@@ -349,28 +357,27 @@ footer nav a:hover{background:none;color:#fff}
  </div>
 </section>
 
-<section class="c-h" id="services">
+<section class="about" id="about">
  <div class="wrap">
-  <h2>שירותים</h2>
-  <p class="lead">אתם בוחרים כמה אני מעורב: שאבנה לכם תוכנית ותצאו לבד, שאוביל אתכם בשטח, או שארכב בראש הקבוצה.</p>
-  <div class="cards">
-   <div class="card">
-    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M10 22l1-7-2-2 1-5h4l1 5-2 2 1 7M7 10l3-2M17 10l-3-2"/></svg></div>
-    <h3>טיול מודרך בשטח</h3>
-    <p>אני מגיע איתכם, מוביל את המסלול ומסביר על המקום לאורך הדרך, בארץ ובחו״ל. מתאים למשפחות, לקבוצות קטנות ולקבוצות מאורגנות כמו ועדי עובדים, קהילות ומועדונים.</p>
-   </div>
-   <div class="card hot">
-    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></div>
-    <span class="badge">הכי מבוקש</span>
-    <h3>תכנון טיול אישי</h3>
-    <p>אתם יוצאים לבד, ואני בונה לכם תוכנית מלאה לפי הצרכים, התקציב ויעדי הטיול: מסלול, עצירות, מקומות לינה וסדר יום.</p>
-    <a class="more" href="#plan">מה מקבלים בתוכנית</a>
-   </div>
-   <div class="card">
-    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M5 17l4-6h6l4 6M9 11l2-4h3"/></svg></div>
-    <h3>רכיבה מודרכת</h3>
-    <p>באופנועים או באופניים, לרוכבים יחידים ולקבוצות: אני מתכנן את המסלול, העצירות והלינה, ורוכב בראש הקבוצה.</p>
-   </div>
+  <div class="photo"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>כאן תיכנס תמונה של גיל</div></div>
+  <div>
+   <h2>עליי</h2>
+   <p class="lead">גיל גנדלר, מדריך טיולים עצמאי ויועץ לתכנון טיולים מאז 2010.</p>
+   <p>אני מתכנן, מארגן ומוביל טיולים בארץ ובחו״ל, למשפחות, לקבוצות קטנות ולמטיילים עצמאיים, וגם טיולי אופנועים ואופניים. לצד ההדרכה יש לי רקע עשיר בניהול, תפעול, לוגיסטיקה ושירות לקוחות, וניסיון בניהול פרויקטים מורכבים ותקציבים.</p>
+   <ul class="facts">
+    <li><b>2010</b><span>מדריך עצמאי מאז</span></li>
+    <li><b>בארץ ובחו״ל</b><span>טיולים מודרכים ומתוכננים</span></li>
+    <li><b>כל סוגי הטיולים</b><span>כולל אופנועים ואופניים</span></li>
+    <li><b>משרד התיירות</b><span>תעודה רשמית</span></li>
+   </ul>
+   <div class="cert"><a href="certificate.jpg" target="_blank" rel="noopener" class="cert-img"><img src="certificate.jpg" alt="תעודת סיום לימודי סוכני נסיעות ויועצי תיירות של גיל גנדלר" width="1100" height="811" loading="lazy"></a><span><b>תעודה רשמית של משרד התיירות</b>סוכן נסיעות ויועץ תיירות</span></div>
+   <ul class="ticks blue">
+    <li>מסלול מותאם לצרכים שלכם, לתקציב וליעדי הטיול</li>
+    <li>עבודה מול ספקי תיירות: בתי מלון, חברות תחבורה ואתרי תיירות</li>
+    <li>טיפול בכל הצד הלוגיסטי והתפעולי של הטיול</li>
+    <li>ליווי אישי משלב התכנון ועד סוף הטיול</li>
+   </ul>
+   <a class="btn btn-blue" data-wa href="#contact">דברו איתי</a>
   </div>
  </div>
 </section>
@@ -407,6 +414,32 @@ footer nav a:hover{background:none;color:#fff}
     <p>מסלול רכיבה, עצירות ולינה. ברכיבה מודרכת גיל רוכב בראש הקבוצה.</p>
     <span class="tag">בארץ ובחו״ל</span>
     <a href="#contact" data-wa data-service="טיול אופנועים או אופניים">לתכנון טיול רכיבה</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="c-h" id="services">
+ <div class="wrap">
+  <h2>שירותים</h2>
+  <p class="lead">אתם בוחרים כמה אני מעורב: שאבנה לכם תוכנית ותצאו לבד, שאוביל אתכם בשטח, או שארכב בראש הקבוצה.</p>
+  <div class="cards">
+   <div class="card">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5" r="2"/><path d="M10 22l1-7-2-2 1-5h4l1 5-2 2 1 7M7 10l3-2M17 10l-3-2"/></svg></div>
+    <h3>טיול מודרך בשטח</h3>
+    <p>אני מגיע איתכם, מוביל את המסלול ומסביר על המקום לאורך הדרך, בארץ ובחו״ל. מתאים למשפחות, לקבוצות קטנות ולקבוצות מאורגנות כמו ועדי עובדים, קהילות ומועדונים.</p>
+   </div>
+   <div class="card hot">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4L3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14"/></svg></div>
+    <span class="badge">הכי מבוקש</span>
+    <h3>תכנון טיול אישי</h3>
+    <p>אתם יוצאים לבד, ואני בונה לכם תוכנית מלאה לפי הצרכים, התקציב ויעדי הטיול: מסלול, עצירות, מקומות לינה וסדר יום.</p>
+    <a class="more" href="#plan">מה מקבלים בתוכנית</a>
+   </div>
+   <div class="card">
+    <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="17" r="3"/><circle cx="19" cy="17" r="3"/><path d="M5 17l4-6h6l4 6M9 11l2-4h3"/></svg></div>
+    <h3>רכיבה מודרכת</h3>
+    <p>באופנועים או באופניים, לרוכבים יחידים ולקבוצות: אני מתכנן את המסלול, העצירות והלינה, ורוכב בראש הקבוצה.</p>
    </div>
   </div>
  </div>
@@ -450,70 +483,6 @@ footer nav a:hover{background:none;color:#fff}
  </div>
 </section>
 
-<section class="about" id="about">
- <div class="wrap">
-  <div class="photo"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>כאן תיכנס תמונה של גיל</div></div>
-  <div>
-   <h2>עליי</h2>
-   <p class="lead">גיל גנדלר, מדריך טיולים עצמאי ויועץ לתכנון טיולים מאז 2010.</p>
-   <p>אני מתכנן, מארגן ומוביל טיולים בארץ ובחו״ל, למשפחות, לקבוצות קטנות ולמטיילים עצמאיים, וגם טיולי אופנועים ואופניים. לצד ההדרכה יש לי רקע עשיר בניהול, תפעול, לוגיסטיקה ושירות לקוחות, וניסיון בניהול פרויקטים מורכבים ותקציבים.</p>
-   <ul class="facts">
-    <li><b>2010</b><span>מדריך עצמאי מאז</span></li>
-    <li><b>בארץ ובחו״ל</b><span>טיולים מודרכים ומתוכננים</span></li>
-    <li><b>כל סוגי הטיולים</b><span>כולל אופנועים ואופניים</span></li>
-    <li><b>משרד התיירות</b><span>תעודה רשמית</span></li>
-   </ul>
-   <div class="cert"><a href="certificate.jpg" target="_blank" rel="noopener" class="cert-img"><img src="certificate.jpg" alt="תעודת סיום לימודי סוכני נסיעות ויועצי תיירות של גיל גנדלר" width="1100" height="811" loading="lazy"></a><span><b>תעודה רשמית של משרד התיירות</b>סוכן נסיעות ויועץ תיירות</span></div>
-   <ul class="ticks blue">
-    <li>מסלול מותאם לצרכים שלכם, לתקציב וליעדי הטיול</li>
-    <li>עבודה מול ספקי תיירות: בתי מלון, חברות תחבורה ואתרי תיירות</li>
-    <li>טיפול בכל הצד הלוגיסטי והתפעולי של הטיול</li>
-    <li>ליווי אישי משלב התכנון ועד סוף הטיול</li>
-   </ul>
-   <a class="btn btn-blue" data-wa href="#contact">דברו איתי</a>
-  </div>
- </div>
-</section>
-
-<section class="compare c-h" id="compare">
- <div class="wrap">
-  <h2>מה מקבלים בכל אפשרות</h2>
-  <p class="lead">שתי הדרכים מתחילות באותה שיחה ובאותו תכנון. ההבדל הוא אם אני יוצא איתכם לשטח.</p>
-  <div class="cmp">
-   <div>
-    <h3>טיול מודרך</h3>
-    <p class="for">לקבוצות, למשפחות ולמי שרוצה שמישהו יוביל</p>
-    <ul class="ticks blue">
-     <li>מסלול שנבנה לפי הקבוצה, התקציב ויעדי הטיול</li>
-     <li>אני איתכם בשטח ומסביר לאורך הדרך</li>
-     <li>עבודה מול בתי מלון, חברות תחבורה ואתרי תיירות</li>
-     <li>טיפול בכל הצד הלוגיסטי והתפעולי של היום</li>
-    </ul>
-   </div>
-   <div>
-    <h3>תכנון טיול אישי</h3>
-    <p class="for">למי שרוצה לצאת לבד, עם תוכנית מסודרת ביד</p>
-    <ul class="ticks blue">
-     <li>תוכנית מלאה: מסלול, עצירות, לינה וסדר יום</li>
-     <li>התאמה לצרכים, לתקציב וליעדי הטיול</li>
-     <li>אפשר בארץ ואפשר בחו״ל</li>
-     <li>ליווי אישי משלב התכנון ועד סוף הטיול</li>
-    </ul>
-   </div>
-  </div>
- </div>
-</section>
-
-
-<section class="c-h" id="routes">
- <div class="wrap">
-  <h2>דוגמאות מסלולים</h2>
-  <p class="lead">כל מסלול נבנה מחדש לפי הקבוצה, העונה והקצב. אלה כמה כיוונים לדוגמה.</p>
-  <div class="routes" id="routeList"></div>
- </div>
-</section>
-
-
 <section class="steps c-h" id="how">
  <div class="wrap">
   <h2>איך זה עובד</h2>
@@ -527,6 +496,13 @@ footer nav a:hover{background:none;color:#fff}
  </div>
 </section>
 
+<section class="c-h" id="routes">
+ <div class="wrap">
+  <h2>דוגמאות מסלולים</h2>
+  <p class="lead">כל מסלול נבנה מחדש לפי הקבוצה, העונה והקצב. אלה כמה כיוונים לדוגמה.</p>
+  <div class="routes" id="routeList"></div>
+ </div>
+</section>
 
 <section class="faq c-h" id="faq">
  <div class="wrap">
@@ -668,6 +644,13 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
  const els = document.querySelectorAll('section:not(.hero) h2, .card, .dep, .itin, .ex div, .cmp>div, .route, .steps li, .who div, .facts li, .faq details, form');
  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin:'0px 0px -8% 0px'});
  els.forEach(el => { el.classList.add('rv'); io.observe(el); });
+}
+
+/* highlight current section in menu */
+if ('IntersectionObserver' in window) {
+ const links = [...document.querySelectorAll('header nav a')];
+ const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
+ links.forEach(a => { const t = document.querySelector(a.getAttribute('href')); if (t) spy.observe(t); });
 }
 
 /* mobile menu */

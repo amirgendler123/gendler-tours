@@ -450,6 +450,18 @@ html.a11y-still .rv{opacity:1!important;transform:none!important}
  .hero .pills li{color:#fff}
  .hero .pills.trust li::before{background:#ffffff26;color:#fff}
 }
+
+/* ===== mobile: shorter page (hidden only on phones) ===== */
+@media (max-width:640px){
+ .about .ticks,#plan .itin,#routes,.direct,.final,a[href="#routes"]{display:none!important}
+ .hero .pills li:nth-child(n+5){display:none}
+ #services .cards,.gal:not(.gm){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding:6px 20px 16px;scrollbar-width:none}
+ #services .cards::-webkit-scrollbar,.gal:not(.gm)::-webkit-scrollbar{display:none}
+ #services .cards>*{flex:0 0 84%;scroll-snap-align:center}
+ .gal:not(.gm)>*{flex:0 0 70%;scroll-snap-align:center}
+ .gal:not(.gm) figure:first-child{aspect-ratio:3/4}
+ footer{padding-bottom:90px}
+}
 </style>
 </head>
 <body>
